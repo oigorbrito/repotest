@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dv-agent.local/ladder-core/ladder-v1.schema.json",
+  "title": "ladder-core v1: decisão de roteamento por degraus",
+  "description": "Contrato de processo: uma requisição JSON por linha no stdin; uma resposta JSON por linha no stdout, na mesma ordem. Nomes de campo espelham packages/dv-core/src/router/policy.ts (camelCase), para que a paridade seja literal.",
+  "$defs": {
+    "modelRef": {
+      "type": "object",
+      "required": ["provider", "modelId"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "modelId": { "type": "string", "minLength": 1 },
+        "reasoningEffort": { "enum": ["low", "medium", "high", "xhigh"] },
+        "tierModelId": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "verificationStatus": {
+      "enum": ["pass", "fail", "doom_loop", "budget_exceeded", "timeout", "provider_error", "budget_unverifiable"]
+    },
+    "verification": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["oracle_pass", "status"],
+          "properties": {
+            "oracle_pass": { "type": ["boolean", "null"] },
+            "status": { "$ref": "#/$defs/verificationStatus" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "attempt": {
+      "type": "object",
+      "required": ["rung", "role", "model", "verification", "spent_lower_bound_usd"],
+      "properties": {
+        "rung": { "type": "integer", "minimum": 0 },
+        "role": { "type": "string" },
+        "model": { "$ref": "#/$defs/modelRef" },
+        "verification": { "$ref": "#/$defs/verification" },
+        "spent_lower_bound_usd": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "policySpec": {
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "single_model: um modelo, sem escalonamento.",
+          "required": ["kind", "model", "globalMaxCostUsd"],
+          "properties": {
+            "kind": { "const": "single" },
+            "model": { "$ref": "#/$defs/modelRef" },
+            "globalMaxCostUsd": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "execution_guided_ladder: promove ao próximo degrau somente em status de escalonamento.",
+          "required": ["kind", "rungs", "globalMaxCostUsd"],
+          "properties": {
+            "kind": { "const": "ladder" },
+            "rungs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["model", "costShareCap"],
+                "properties": {
+                  "model": { "$ref": "#/$defs/modelRef" },
+                  "costShareCap": { "type": "number", "minimum": 0 }
+                },
+                "additionalProperties": false
+              }
+            },
+            "globalMaxCostUsd": { "type": "number", "exclusiveMinimum": 0 },
+            "escalateOnStatuses": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/verificationStatus" },
+              "uniqueItems": true,
+              "description": "Ausente = padrão [fail, doom_loop, budget_exceeded]. Lista vazia = nunca escalar (significativo)."
+            },
+            "startRung": { "type": "integer", "description": "Faixa 0..len(rungs)-1 é validada semanticamente; fora dela a resposta é ok=false, não erro de schema." }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "architect_editor: planejamento sem oráculo seguido de edição com oráculo.",
+          "required": ["kind", "architect", "editor", "globalMaxCostUsd", "maxEditorAttempts"],
+          "properties": {
+            "kind": { "const": "architect_editor" },
+            "architect": { "$ref": "#/$defs/modelRef" },
+            "editor": { "$ref": "#/$defs/modelRef" },
+            "globalMaxCostUsd": { "type": "number", "exclusiveMinimum": 0 },
+            "maxEditorAttempts": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "request": {
+    "type": "object",
+    "required": ["schema", "policy", "history"],
+    "properties": {
+      "schema": { "const": "ladder-decide-request-v1" },
+      "policy": { "$ref": "#/$defs/policySpec" },
+      "history": { "type": "array", "items": { "$ref": "#/$defs/attempt" } }
+    },
+    "additionalProperties": false
+  },
+  "response": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": ["ok", "decision"],
+        "properties": {
+          "ok": { "const": true },
+          "decision": {
+            "oneOf": [
+              {
+                "type": "object",
+                "description": "run",
+                "required": ["kind", "rung", "role", "model", "cap_usd"],
+                "properties": {
+                  "kind": { "const": "run" },
+                  "rung": { "type": "integer", "minimum": 0 },
+                  "role": { "type": "string" },
+                  "model": { "$ref": "#/$defs/modelRef" },
+                  "cap_usd": { "type": "number" }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "description": "stop",
+                "required": ["kind", "outcome", "reason"],
+                "properties": {
+                  "kind": { "const": "stop" },
+                  "outcome": { "enum": ["solved", "unsolved", "inconclusive", "budget_exhausted"] },
+                  "reason": { "type": "string" }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "description": "Erro de configuração ou de entrada. Mensagem idêntica à lançada pela implementação TypeScript de referência.",
+        "required": ["ok", "error"],
+        "properties": {
+          "ok": { "const": false },
+          "error": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    ]
+  }
+}

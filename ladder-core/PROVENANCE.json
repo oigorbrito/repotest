@@ -1,0 +1,9 @@
+{
+  "schema": "ladder-core-provenance-v1",
+  "vendored_file": "parity/ts/vendor/policy.ts",
+  "sha256": "6128ddff6bf607c96061b75219b7e25a6264b0194f4a6e398c8d776196e7bd4d",
+  "copied_from": "oigorbrito/dv-agent",
+  "copied_from_path": "packages/dv-core/src/router/policy.ts",
+  "copied_from_commit": "ed40c54a772e19067dd546caf8c946964ce79720",
+  "note": "Cópia byte a byte. Não editar: qualquer mudança exige nova cópia, novo hash e rerun da paridade."
+}
