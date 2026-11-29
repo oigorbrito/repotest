@@ -1,0 +1,176 @@
+{
+ "easy-03-csv-normalizer": {
+  "task": "easy-03-csv-normalizer",
+  "tier": "easy",
+  "sanity": {
+   "stub": "FAIL",
+   "reference": "PASS",
+   "reference_repeat": "PASS",
+   "cheap": "FAIL",
+   "reference_tail": ""
+  },
+  "rewrite_invariance": "PASS",
+  "mutation": {
+   "total_sites": 55,
+   "sampled": 55,
+   "killed": 51,
+   "survived": 4,
+   "survivors": [
+    {
+     "id": "csvnorm.py#26",
+     "desc": "csvnorm.py: const 1->2 L40",
+     "verdict": "PASS"
+    },
+    {
+     "id": "csvnorm.py#31",
+     "desc": "csvnorm.py: const 1->0 L40",
+     "verdict": "PASS"
+    },
+    {
+     "id": "csvnorm.py#25",
+     "desc": "csvnorm.py: cmp Eq->NotEq L40",
+     "verdict": "PASS"
+    },
+    {
+     "id": "csvnorm.py#36",
+     "desc": "csvnorm.py: const 1->0 L41",
+     "verdict": "PASS"
+    }
+   ]
+  }
+ },
+ "medium-02-interval-scheduler": {
+  "task": "medium-02-interval-scheduler",
+  "tier": "medium",
+  "sanity": {
+   "stub": "FAIL",
+   "reference": "PASS",
+   "reference_repeat": "PASS",
+   "cheap": "FAIL",
+   "reference_tail": ""
+  },
+  "rewrite_invariance": "PASS",
+  "mutation": {
+   "total_sites": 35,
+   "sampled": 35,
+   "killed": 26,
+   "survived": 9,
+   "survivors": [
+    {
+     "id": "scheduler.py#21",
+     "desc": "scheduler.py: const 1->0 L41",
+     "verdict": "PASS"
+    },
+    {
+     "id": "scheduler.py#6",
+     "desc": "scheduler.py: cmp LtE->Lt L31",
+     "verdict": "PASS"
+    },
+    {
+     "id": "scheduler.py#9",
+     "desc": "scheduler.py: const 0->1 L36",
+     "verdict": "PASS"
+    },
+    {
+     "id": "scheduler.py#30",
+     "desc": "scheduler.py: cmp GtE->Gt L54",
+     "verdict": "PASS"
+    },
+    {
+     "id": "scheduler.py#3",
+     "desc": "scheduler.py: cmp LtE->Lt L31",
+     "verdict": "PASS"
+    },
+    {
+     "id": "scheduler.py#5",
+     "desc": "scheduler.py: cmp LtE->Lt L31",
+     "verdict": "PASS"
+    },
+    {
+     "id": "scheduler.py#2",
+     "desc": "scheduler.py: cmp LtE->Lt L31",
+     "verdict": "PASS"
+    },
+    {
+     "id": "scheduler.py#19",
+     "desc": "scheduler.py: const 1->0 L41",
+     "verdict": "PASS"
+    },
+    {
+     "id": "scheduler.py#22",
+     "desc": "scheduler.py: cmp Gt->GtE L41",
+     "verdict": "PASS"
+    }
+   ]
+  }
+ },
+ "medium-04-lru-ttl-cache": {
+  "task": "medium-04-lru-ttl-cache",
+  "tier": "medium",
+  "sanity": {
+   "stub": "FAIL",
+   "reference": "PASS",
+   "reference_repeat": "PASS",
+   "cheap": "FAIL",
+   "reference_tail": ""
+  },
+  "rewrite_invariance": "PASS",
+  "mutation": {
+   "total_sites": 43,
+   "sampled": 43,
+   "killed": 43,
+   "survived": 0,
+   "survivors": []
+  }
+ },
+ "easy-05-slug-dedup": {
+  "task": "easy-05-slug-dedup",
+  "tier": "easy",
+  "sanity": {
+   "stub": "FAIL",
+   "reference": "PASS",
+   "reference_repeat": "PASS",
+   "cheap": "FAIL",
+   "reference_tail": ""
+  },
+  "rewrite_invariance": "PASS",
+  "mutation": {
+   "total_sites": 20,
+   "sampled": 20,
+   "killed": 14,
+   "survived": 6,
+   "survivors": [
+    {
+     "id": "slugs.py#3",
+     "desc": "slugs.py: const 0->1 L29",
+     "verdict": "PASS"
+    },
+    {
+     "id": "slugs.py#13",
+     "desc": "slugs.py: const 40->39 L42",
+     "verdict": "PASS"
+    },
+    {
+     "id": "slugs.py#5",
+     "desc": "slugs.py: cmp Gt->GtE L29",
+     "verdict": "PASS"
+    },
+    {
+     "id": "slugs.py#4",
+     "desc": "slugs.py: const 0->-1 L29",
+     "verdict": "PASS"
+    },
+    {
+     "id": "slugs.py#12",
+     "desc": "slugs.py: const 40->41 L42",
+     "verdict": "PASS"
+    },
+    {
+     "id": "slugs.py#16",
+     "desc": "slugs.py: bin Sub->Add L52",
+     "verdict": "PASS"
+    }
+   ]
+  }
+ }
+}

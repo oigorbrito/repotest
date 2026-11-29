@@ -1,0 +1,46 @@
+--- a/easy-03-csv-normalizer/oracle/check.py
++++ b/easy-03-csv-normalizer/oracle/check.py
+@@ -60,4 +60,9 @@
+ check("ida e volta de parse e dump", lambda: cn.parse_csv(cn.dump_csv(["h"], [['a,"b"\nc']]))
+       == [["h"], ['a,"b"\nc']])
+ 
++check("registro final sem terminador", lambda: cn.parse_csv("a,b") == [["a", "b"]])
++check("aspas fecham no fim do texto", lambda: cn.parse_csv('"a"') == [["a"]])
++check("aspas não fechadas no fim do texto", lambda: raises(lambda: cn.parse_csv('"a""')))
++check("CR final termina registro", lambda: cn.parse_csv("a\r") == [["a"]])
++check("\\n\\r separa registros sem perder o seguinte", lambda: cn.parse_csv("\n\rb") == [["b"]])
+ sys.exit(0 if all(RESULTS) else 1)
+--- a/medium-02-interval-scheduler/oracle/check.py
++++ b/medium-02-interval-scheduler/oracle/check.py
+@@ -126,4 +126,7 @@
+ check("schedule: reservas existentes contam e sobreposição parcial é motivo", schedule_existing)
+ check("schedule: solicitação que contém reserva existente é overlap_total", schedule_total_wins)
+ 
++check("merge: três intervalos, última fusão sobrepõe", lambda: sc.merge_intervals([
++    ("2024-03-10T09:00Z", "2024-03-10T10:00Z"), ("2024-03-10T11:00Z", "2024-03-10T12:00Z"),
++    ("2024-03-10T11:30Z", "2024-03-10T13:00Z")]) == [(utc(9), utc(10)), (utc(11), utc(13))])
+ sys.exit(0 if all(RESULTS) else 1)
+--- a/medium-04-lru-ttl-cache/oracle/check.py
++++ b/medium-04-lru-ttl-cache/oracle/check.py
+@@ -182,4 +182,12 @@
+ 
+ check("stats devolve cópia", stats_is_copy)
+ 
++check("ttl zero é ValueError", lambda: raises(lambda: tc.TTLCache(1).put("k", 1, ttl=0)))
++def default_ttl_one_expires():
++    clk = Clock(0)
++    c = tc.TTLCache(1, default_ttl=1, clock=clk)
++    c.put("a", 1)
++    clk.t = 1.0
++    return c.get("a") is None
++check("default_ttl 1 é válido e expira em 1s", default_ttl_one_expires)
+ sys.exit(0 if all(RESULTS) else 1)
+--- a/easy-05-slug-dedup/oracle/check.py
++++ b/easy-05-slug-dedup/oracle/check.py
+@@ -61,4 +61,6 @@
+ 
+ check("determinismo da sequência", determinism)
+ 
++check("max_len 1 é válido", lambda: sg.make_slug("a b", max_len=1) == "a")
++check("max_len padrão é 40", lambda: sg.make_slug("x" * 41) == "x" * 40)
+ sys.exit(0 if all(RESULTS) else 1)
