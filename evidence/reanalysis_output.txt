@@ -1,0 +1,23 @@
+== Holdout N=3 (9 tarefas x 3 réplicas) ==
+Haiku single   relatado 25/27 [76,6; 97,9]
+               Wilson (runs independentes, n=27): [76.6%; 97.9%]
+               Bootstrap agrupado por tarefa:     [81.5%; 100.0%]
+               razão EP ingênuo/agrupado: 0.97
+Sonnet single  relatado 26/27 [81,7; 99,3]
+               Wilson (runs independentes, n=27): [81.7%; 99.3%]
+               Bootstrap agrupado por tarefa:     [88.9%; 100.0%]
+               razão EP ingênuo/agrupado: 1.02
+Roteador       relatado 27/27 [87,5; 100]
+               Wilson (runs independentes, n=27): [87.5%; 100.0%]
+               Bootstrap agrupado por tarefa:     [100.0%; 100.0%]
+               razão EP ingênuo/agrupado: 1.00
+Pareado roteador − Sonnet:
+  diferença +0.037 IC95 [+0.000; +0.111]  sinal p=1.000
+Pareado roteador − Haiku:
+  diferença +0.074 IC95 [+0.000; +0.185]  sinal p=0.500
+
+== Frontier 3x3 (3 tarefas) ==
+single            Wilson(n=9) [35.4%; 87.9%]  agrupado(3 tarefas) [33.3%; 100.0%]
+ladder            Wilson(n=9) [70.1%; 100.0%]  agrupado(3 tarefas) [100.0%; 100.0%]
+architect-editor  Wilson(n=9) [70.1%; 100.0%]  agrupado(3 tarefas) [100.0%; 100.0%]
+ladder − single: diferença +0.333 IC95 [+0.000; +0.667]  sinal p=0.500
