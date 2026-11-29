@@ -1,0 +1,1862 @@
+[
+  {
+    "task": "easy-01-calc",
+    "tier": "easy",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 5,
+      "sampled": 5,
+      "killed": 5,
+      "survived": 0,
+      "survivors": []
+    }
+  },
+  {
+    "task": "easy-02-log-parser",
+    "tier": "easy",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 16,
+      "sampled": 16,
+      "killed": 16,
+      "survived": 0,
+      "survivors": []
+    }
+  },
+  {
+    "task": "easy-03-csv-normalizer",
+    "tier": "easy",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 55,
+      "sampled": 55,
+      "killed": 41,
+      "survived": 14,
+      "survivors": [
+        {
+          "id": "csvnorm.py#7",
+          "desc": "csvnorm.py: cmp Lt->LtE L19",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#5",
+          "desc": "csvnorm.py: const 1->0 L19",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#6",
+          "desc": "csvnorm.py: bin Add->Sub L19",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#42",
+          "desc": "csvnorm.py: bool Or L55",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#4",
+          "desc": "csvnorm.py: const 1->2 L19",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#26",
+          "desc": "csvnorm.py: const 1->2 L40",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#27",
+          "desc": "csvnorm.py: const 1->0 L40",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#31",
+          "desc": "csvnorm.py: const 1->0 L40",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#28",
+          "desc": "csvnorm.py: bin Add->Sub L40",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#1",
+          "desc": "csvnorm.py: const 0->-1 L13",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#32",
+          "desc": "csvnorm.py: bin Add->Sub L40",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#25",
+          "desc": "csvnorm.py: cmp Eq->NotEq L40",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#29",
+          "desc": "csvnorm.py: cmp Lt->LtE L40",
+          "verdict": "PASS"
+        },
+        {
+          "id": "csvnorm.py#36",
+          "desc": "csvnorm.py: const 1->0 L41",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "easy-04-rle-codec",
+    "tier": "easy",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 49,
+      "sampled": 49,
+      "killed": 44,
+      "survived": 5,
+      "survivors": [
+        {
+          "id": "rle.py#43",
+          "desc": "rle.py: cmp Gt->GtE L49",
+          "verdict": "PASS"
+        },
+        {
+          "id": "rle.py#48",
+          "desc": "rle.py: const 4->3 L60",
+          "verdict": "PASS"
+        },
+        {
+          "id": "rle.py#19",
+          "desc": "rle.py: cmp Lt->LtE L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "rle.py#1",
+          "desc": "rle.py: const 1000000->999999 L4",
+          "verdict": "PASS"
+        },
+        {
+          "id": "rle.py#47",
+          "desc": "rle.py: const 4->5 L60",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "easy-05-slug-dedup",
+    "tier": "easy",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 20,
+      "sampled": 20,
+      "killed": 12,
+      "survived": 8,
+      "survivors": [
+        {
+          "id": "slugs.py#10",
+          "desc": "slugs.py: cmp Lt->LtE L35",
+          "verdict": "PASS"
+        },
+        {
+          "id": "slugs.py#3",
+          "desc": "slugs.py: const 0->1 L29",
+          "verdict": "PASS"
+        },
+        {
+          "id": "slugs.py#13",
+          "desc": "slugs.py: const 40->39 L42",
+          "verdict": "PASS"
+        },
+        {
+          "id": "slugs.py#5",
+          "desc": "slugs.py: cmp Gt->GtE L29",
+          "verdict": "PASS"
+        },
+        {
+          "id": "slugs.py#4",
+          "desc": "slugs.py: const 0->-1 L29",
+          "verdict": "PASS"
+        },
+        {
+          "id": "slugs.py#8",
+          "desc": "slugs.py: const 1->2 L35",
+          "verdict": "PASS"
+        },
+        {
+          "id": "slugs.py#12",
+          "desc": "slugs.py: const 40->41 L42",
+          "verdict": "PASS"
+        },
+        {
+          "id": "slugs.py#16",
+          "desc": "slugs.py: bin Sub->Add L52",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "frontier-01-ssa-dominator-opt",
+    "tier": "frontier",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 304,
+      "sampled": 150,
+      "killed": 117,
+      "survived": 33,
+      "survivors": [
+        {
+          "id": "ssa.py#69",
+          "desc": "ssa.py: const 0->-1 L101",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#10",
+          "desc": "ssa.py: const 0->-1 L30",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#89",
+          "desc": "ssa.py: const 2->3 L128",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#9",
+          "desc": "ssa.py: const 0->1 L30",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#95",
+          "desc": "ssa.py: const 1->2 L131",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#74",
+          "desc": "opt.py: const 0->-1 L106",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#41",
+          "desc": "opt.py: bin Sub->Add L77",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#107",
+          "desc": "opt.py: const 0->1 L128",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#106",
+          "desc": "opt.py: const 3->2 L120",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#7",
+          "desc": "ssa.py: const 10000->10001 L26",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#73",
+          "desc": "opt.py: const 0->1 L106",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#3",
+          "desc": "ssa.py: bin Sub->Add L20",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#79",
+          "desc": "opt.py: const 1->0 L108",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#68",
+          "desc": "opt.py: const 3->2 L88",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#115",
+          "desc": "opt.py: const 3->4 L131",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cfg.py#21",
+          "desc": "cfg.py: const 1->0 L78",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#23",
+          "desc": "opt.py: cmp NotEq->Eq L67",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#86",
+          "desc": "opt.py: const 1->2 L112",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#22",
+          "desc": "opt.py: const 2->1 L66",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#101",
+          "desc": "opt.py: const 0->-1 L120",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#91",
+          "desc": "ssa.py: const 1->2 L129",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#131",
+          "desc": "ssa.py: const 0->-1 L159",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#32",
+          "desc": "opt.py: bool Or L71",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#24",
+          "desc": "opt.py: const 1->2 L68",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#67",
+          "desc": "opt.py: const 3->4 L88",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#32",
+          "desc": "ssa.py: const 1->0 L49",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#136",
+          "desc": "ssa.py: const 3->2 L160",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#34",
+          "desc": "ssa.py: const 2->1 L49",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#78",
+          "desc": "ssa.py: const 1->2 L123",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#90",
+          "desc": "ssa.py: const 2->1 L128",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#72",
+          "desc": "ssa.py: bin Add->Sub L101",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ssa.py#101",
+          "desc": "ssa.py: const 1->2 L135",
+          "verdict": "PASS"
+        },
+        {
+          "id": "opt.py#43",
+          "desc": "opt.py: cmp Lt->LtE L77",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "frontier-02-raft-consensus-sim",
+    "tier": "frontier",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 117,
+      "sampled": 117,
+      "killed": 84,
+      "survived": 33,
+      "survivors": [
+        {
+          "id": "node.py#64",
+          "desc": "node.py: const 1->2 L142",
+          "verdict": "PASS"
+        },
+        {
+          "id": "log.py#11",
+          "desc": "log.py: const 0->1 L17",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#9",
+          "desc": "cluster.py: const 1->0 L39",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#1",
+          "desc": "cluster.py: const 0->1 L12",
+          "verdict": "PASS"
+        },
+        {
+          "id": "log.py#5",
+          "desc": "log.py: const 0->-1 L12",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#21",
+          "desc": "node.py: bin Add->Sub L49",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#19",
+          "desc": "node.py: const 1->2 L49",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#52",
+          "desc": "node.py: cmp Gt->GtE L125",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#68",
+          "desc": "node.py: const 1->0 L145",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#8",
+          "desc": "cluster.py: const 1->2 L39",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#3",
+          "desc": "cluster.py: const 100000->100001 L33",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#61",
+          "desc": "node.py: const 1->2 L138",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#73",
+          "desc": "node.py: cmp GtE->Gt L146",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#60",
+          "desc": "node.py: const 1->0 L138",
+          "verdict": "PASS"
+        },
+        {
+          "id": "log.py#4",
+          "desc": "log.py: const 0->1 L12",
+          "verdict": "PASS"
+        },
+        {
+          "id": "log.py#13",
+          "desc": "log.py: cmp Lt->LtE L17",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#23",
+          "desc": "node.py: const 0->-1 L50",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#5",
+          "desc": "cluster.py: const 0->1 L34",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#2",
+          "desc": "cluster.py: const 0->-1 L12",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#55",
+          "desc": "node.py: bool Or L130",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#5",
+          "desc": "node.py: const 1->0 L20",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#45",
+          "desc": "node.py: const 0->1 L114",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#11",
+          "desc": "cluster.py: const 1->0 L41",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#7",
+          "desc": "cluster.py: cmp GtE->Gt L36",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#46",
+          "desc": "node.py: const 0->-1 L114",
+          "verdict": "PASS"
+        },
+        {
+          "id": "log.py#12",
+          "desc": "log.py: const 0->-1 L17",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#4",
+          "desc": "cluster.py: const 100000->99999 L33",
+          "verdict": "PASS"
+        },
+        {
+          "id": "log.py#28",
+          "desc": "log.py: cmp Gt->GtE L33",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#40",
+          "desc": "node.py: const 0->1 L109",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#6",
+          "desc": "cluster.py: const 0->-1 L34",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#20",
+          "desc": "node.py: const 1->0 L49",
+          "verdict": "PASS"
+        },
+        {
+          "id": "cluster.py#10",
+          "desc": "cluster.py: const 1->2 L41",
+          "verdict": "PASS"
+        },
+        {
+          "id": "node.py#41",
+          "desc": "node.py: const 0->-1 L109",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "frontier-03-incremental-type-infer",
+    "tier": "frontier",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 92,
+      "sampled": 92,
+      "killed": 72,
+      "survived": 20,
+      "survivors": [
+        {
+          "id": "unify.py#27",
+          "desc": "unify.py: bool And L116",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ast_types.py#1",
+          "desc": "ast_types.py: const 1->0 L4",
+          "verdict": "PASS"
+        },
+        {
+          "id": "unify.py#9",
+          "desc": "unify.py: bool And L78",
+          "verdict": "PASS"
+        },
+        {
+          "id": "unify.py#7",
+          "desc": "unify.py: remove not L78",
+          "verdict": "PASS"
+        },
+        {
+          "id": "unify.py#17",
+          "desc": "unify.py: const 0->-1 L86",
+          "verdict": "PASS"
+        },
+        {
+          "id": "unify.py#8",
+          "desc": "unify.py: remove not L78",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ast_types.py#8",
+          "desc": "ast_types.py: bin Add->Sub L66",
+          "verdict": "PASS"
+        },
+        {
+          "id": "unify.py#19",
+          "desc": "unify.py: bool And L92",
+          "verdict": "PASS"
+        },
+        {
+          "id": "unify.py#18",
+          "desc": "unify.py: remove not L92",
+          "verdict": "PASS"
+        },
+        {
+          "id": "infer.py#16",
+          "desc": "infer.py: const 1->2 L62",
+          "verdict": "PASS"
+        },
+        {
+          "id": "unify.py#14",
+          "desc": "unify.py: const 0->-1 L84",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ast_types.py#7",
+          "desc": "ast_types.py: bin Add->Sub L66",
+          "verdict": "PASS"
+        },
+        {
+          "id": "infer.py#53",
+          "desc": "infer.py: const 2->1 L86",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ast_types.py#0",
+          "desc": "ast_types.py: const 1->2 L4",
+          "verdict": "PASS"
+        },
+        {
+          "id": "infer.py#29",
+          "desc": "infer.py: const 1->0 L70",
+          "verdict": "PASS"
+        },
+        {
+          "id": "infer.py#17",
+          "desc": "infer.py: const 1->0 L62",
+          "verdict": "PASS"
+        },
+        {
+          "id": "unify.py#6",
+          "desc": "unify.py: cmp NotEq->Eq L66",
+          "verdict": "PASS"
+        },
+        {
+          "id": "infer.py#28",
+          "desc": "infer.py: const 1->2 L70",
+          "verdict": "PASS"
+        },
+        {
+          "id": "unify.py#5",
+          "desc": "unify.py: bool And L58",
+          "verdict": "PASS"
+        },
+        {
+          "id": "infer.py#6",
+          "desc": "infer.py: const 1->0 L52",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "hard-01-mini-ini-ast",
+    "tier": "hard",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 58,
+      "sampled": 58,
+      "killed": 50,
+      "survived": 8,
+      "survivors": [
+        {
+          "id": "minicfg/codec.py#39",
+          "desc": "minicfg/codec.py: bool And L82",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minicfg/codec.py#28",
+          "desc": "minicfg/codec.py: cmp GtE->Gt L77",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minicfg/resolver.py#2",
+          "desc": "minicfg/resolver.py: const 0->-1 L19",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minicfg/resolver.py#1",
+          "desc": "minicfg/resolver.py: const 0->1 L19",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minicfg/codec.py#27",
+          "desc": "minicfg/codec.py: bin Add->Sub L77",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minicfg/resolver.py#4",
+          "desc": "minicfg/resolver.py: const 1->0 L19",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minicfg/codec.py#25",
+          "desc": "minicfg/codec.py: const 1->2 L77",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minicfg/codec.py#26",
+          "desc": "minicfg/codec.py: const 1->0 L77",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "hard-02-wal-ledger-replay",
+    "tier": "hard",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 61,
+      "sampled": 61,
+      "killed": 52,
+      "survived": 9,
+      "survivors": [
+        {
+          "id": "kvdb/engine.py#21",
+          "desc": "kvdb/engine.py: const 0->1 L83",
+          "verdict": "PASS"
+        },
+        {
+          "id": "kvdb/engine.py#39",
+          "desc": "kvdb/engine.py: bin Add->Sub L112",
+          "verdict": "PASS"
+        },
+        {
+          "id": "kvdb/engine.py#10",
+          "desc": "kvdb/engine.py: const 0->1 L52",
+          "verdict": "PASS"
+        },
+        {
+          "id": "kvdb/wal.py#3",
+          "desc": "kvdb/wal.py: const 0->1 L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "kvdb/engine.py#22",
+          "desc": "kvdb/engine.py: const 0->-1 L83",
+          "verdict": "PASS"
+        },
+        {
+          "id": "kvdb/engine.py#32",
+          "desc": "kvdb/engine.py: const 1->2 L107",
+          "verdict": "PASS"
+        },
+        {
+          "id": "kvdb/engine.py#11",
+          "desc": "kvdb/engine.py: const 0->-1 L52",
+          "verdict": "PASS"
+        },
+        {
+          "id": "kvdb/engine.py#23",
+          "desc": "kvdb/engine.py: bin Add->Sub L83",
+          "verdict": "PASS"
+        },
+        {
+          "id": "kvdb/wal.py#5",
+          "desc": "kvdb/wal.py: cmp Lt->LtE L32",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "hard-03-mini-sql-engine",
+    "tier": "hard",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 318,
+      "sampled": 150,
+      "killed": 107,
+      "survived": 43,
+      "survivors": [
+        {
+          "id": "minisql/planner.py#155",
+          "desc": "minisql/planner.py: const 0->-1 L146",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#78",
+          "desc": "minisql/planner.py: const 0->-1 L87",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#188",
+          "desc": "minisql/planner.py: cmp Eq->NotEq L191",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#153",
+          "desc": "minisql/planner.py: const 2->1 L145",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#183",
+          "desc": "minisql/planner.py: const 1->2 L189",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#186",
+          "desc": "minisql/planner.py: const 2->1 L190",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#147",
+          "desc": "minisql/planner.py: cmp Eq->NotEq L144",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#110",
+          "desc": "minisql/planner.py: bool Or L104",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#100",
+          "desc": "minisql/planner.py: const 2->3 L103",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#225",
+          "desc": "minisql/planner.py: const 0->-1 L256",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/tokenizer.py#36",
+          "desc": "minisql/tokenizer.py: const 1->2 L58",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#33",
+          "desc": "minisql/planner.py: cmp Lt->LtE L53",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#151",
+          "desc": "minisql/planner.py: const 2->1 L145",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#184",
+          "desc": "minisql/planner.py: const 1->0 L189",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#47",
+          "desc": "minisql/planner.py: const 1->0 L63",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#193",
+          "desc": "minisql/planner.py: bool Or L192",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#0",
+          "desc": "minisql/planner.py: const 1->2 L14",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#224",
+          "desc": "minisql/planner.py: const 0->1 L256",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#83",
+          "desc": "minisql/planner.py: const 2->1 L88",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#42",
+          "desc": "minisql/planner.py: const 2->1 L61",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#7",
+          "desc": "minisql/planner.py: const 2->1 L14",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#203",
+          "desc": "minisql/planner.py: const 0->-1 L230",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#49",
+          "desc": "minisql/planner.py: const 2->1 L63",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#29",
+          "desc": "minisql/planner.py: const 0->-1 L41",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/tokenizer.py#42",
+          "desc": "minisql/tokenizer.py: const 2->3 L63",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#50",
+          "desc": "minisql/planner.py: bool Or L63",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/tokenizer.py#23",
+          "desc": "minisql/tokenizer.py: const 1->2 L50",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#86",
+          "desc": "minisql/planner.py: bool Or L99",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#99",
+          "desc": "minisql/planner.py: const 3->2 L103",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#158",
+          "desc": "minisql/planner.py: const 1->0 L147",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#187",
+          "desc": "minisql/planner.py: bool And L189",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#139",
+          "desc": "minisql/planner.py: const 0->-1 L136",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#45",
+          "desc": "minisql/planner.py: bool Or L61",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/tokenizer.py#7",
+          "desc": "minisql/tokenizer.py: const 1->2 L28",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#46",
+          "desc": "minisql/planner.py: const 1->2 L63",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#221",
+          "desc": "minisql/planner.py: const 0->1 L256",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#121",
+          "desc": "minisql/planner.py: const 1->0 L109",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#195",
+          "desc": "minisql/planner.py: const 0->-1 L198",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#157",
+          "desc": "minisql/planner.py: const 1->2 L147",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#189",
+          "desc": "minisql/planner.py: const 1->2 L192",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#222",
+          "desc": "minisql/planner.py: const 0->-1 L256",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#160",
+          "desc": "minisql/planner.py: const 1->0 L147",
+          "verdict": "PASS"
+        },
+        {
+          "id": "minisql/planner.py#154",
+          "desc": "minisql/planner.py: const 0->1 L146",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "hard-04-crdt-lww-map",
+    "tier": "hard",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 77,
+      "sampled": 77,
+      "killed": 57,
+      "survived": 20,
+      "survivors": [
+        {
+          "id": "crdtlib/vv.py#9",
+          "desc": "crdtlib/vv.py: const 0->-1 L18",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/ormap.py#3",
+          "desc": "crdtlib/ormap.py: const 0->1 L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/ormap.py#15",
+          "desc": "crdtlib/ormap.py: const 0->1 L75",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/ormap.py#8",
+          "desc": "crdtlib/ormap.py: bool And L48",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/ormap.py#14",
+          "desc": "crdtlib/ormap.py: const 0->-1 L66",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/vv.py#6",
+          "desc": "crdtlib/vv.py: const 0->-1 L14",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/lwwset.py#4",
+          "desc": "crdtlib/lwwset.py: const 0->1 L22",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/hlc.py#0",
+          "desc": "crdtlib/hlc.py: const 0->1 L7",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/hlc.py#2",
+          "desc": "crdtlib/hlc.py: const 0->1 L8",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/hlc.py#22",
+          "desc": "crdtlib/hlc.py: const 1->0 L23",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/vv.py#10",
+          "desc": "crdtlib/vv.py: cmp Gt->GtE L18",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/hlc.py#3",
+          "desc": "crdtlib/hlc.py: const 0->-1 L8",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/hlc.py#23",
+          "desc": "crdtlib/hlc.py: bin Add->Sub L23",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/ormap.py#16",
+          "desc": "crdtlib/ormap.py: const 0->-1 L75",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/ormap.py#4",
+          "desc": "crdtlib/ormap.py: const 0->-1 L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/lwwset.py#5",
+          "desc": "crdtlib/lwwset.py: const 0->-1 L22",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/ormap.py#13",
+          "desc": "crdtlib/ormap.py: const 0->1 L66",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/lwwset.py#2",
+          "desc": "crdtlib/lwwset.py: cmp Gt->GtE L20",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/hlc.py#1",
+          "desc": "crdtlib/hlc.py: const 0->-1 L7",
+          "verdict": "PASS"
+        },
+        {
+          "id": "crdtlib/hlc.py#21",
+          "desc": "crdtlib/hlc.py: const 1->2 L23",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "hard-05-bytecode-vm-gc",
+    "tier": "hard",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 346,
+      "sampled": 150,
+      "killed": 105,
+      "survived": 45,
+      "survivors": [
+        {
+          "id": "vmgc/gc.py#4",
+          "desc": "vmgc/gc.py: const 1->0 L45",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#195",
+          "desc": "vmgc/compiler.py: const 1->0 L324",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/gc.py#9",
+          "desc": "vmgc/gc.py: const 0->1 L48",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/gc.py#14",
+          "desc": "vmgc/gc.py: const 1->2 L56",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#87",
+          "desc": "vmgc/compiler.py: const 2->1 L211",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#169",
+          "desc": "vmgc/compiler.py: const 1->0 L296",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#97",
+          "desc": "vmgc/vm.py: cmp Lt->LtE L188",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/gc.py#5",
+          "desc": "vmgc/gc.py: const 0->1 L46",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#194",
+          "desc": "vmgc/compiler.py: const 1->2 L324",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#6",
+          "desc": "vmgc/vm.py: cmp Eq->NotEq L27",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#7",
+          "desc": "vmgc/vm.py: bool And L27",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#75",
+          "desc": "vmgc/compiler.py: const 2->1 L190",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#103",
+          "desc": "vmgc/vm.py: const 2->1 L191",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#9",
+          "desc": "vmgc/vm.py: const 8->7 L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#95",
+          "desc": "vmgc/vm.py: const 0->-1 L188",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#88",
+          "desc": "vmgc/compiler.py: const 1->2 L212",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#64",
+          "desc": "vmgc/vm.py: cmp Lt->LtE L150",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#33",
+          "desc": "vmgc/compiler.py: const 1->0 L84",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#38",
+          "desc": "vmgc/compiler.py: const 2->1 L84",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#210",
+          "desc": "vmgc/compiler.py: const 0->-1 L350",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#13",
+          "desc": "vmgc/vm.py: cmp Gt->GtE L50",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#14",
+          "desc": "vmgc/vm.py: const 1->2 L50",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/gc.py#6",
+          "desc": "vmgc/gc.py: const 0->-1 L46",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/gc.py#18",
+          "desc": "vmgc/gc.py: const 1->2 L82",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#11",
+          "desc": "vmgc/vm.py: const 0->1 L50",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#135",
+          "desc": "vmgc/compiler.py: const 1->2 L283",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#8",
+          "desc": "vmgc/vm.py: const 8->9 L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#89",
+          "desc": "vmgc/compiler.py: const 1->0 L212",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#54",
+          "desc": "vmgc/compiler.py: const 2->1 L142",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#159",
+          "desc": "vmgc/compiler.py: const 1->2 L294",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#88",
+          "desc": "vmgc/vm.py: const 0->-1 L184",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#84",
+          "desc": "vmgc/compiler.py: const 2->1 L196",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#209",
+          "desc": "vmgc/compiler.py: const 0->1 L350",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#9",
+          "desc": "vmgc/compiler.py: const 0->-1 L41",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#61",
+          "desc": "vmgc/compiler.py: const 2->1 L156",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#12",
+          "desc": "vmgc/vm.py: const 0->-1 L50",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#59",
+          "desc": "vmgc/vm.py: bin Sub->Add L145",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#46",
+          "desc": "vmgc/compiler.py: const 2->1 L123",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/gc.py#11",
+          "desc": "vmgc/gc.py: cmp GtE->Gt L51",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#35",
+          "desc": "vmgc/compiler.py: const 0->-1 L84",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#27",
+          "desc": "vmgc/vm.py: const 0->-1 L73",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#106",
+          "desc": "vmgc/vm.py: const 0->-1 L193",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#17",
+          "desc": "vmgc/vm.py: const 0->1 L50",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/vm.py#18",
+          "desc": "vmgc/vm.py: const 0->-1 L50",
+          "verdict": "PASS"
+        },
+        {
+          "id": "vmgc/compiler.py#63",
+          "desc": "vmgc/compiler.py: const 2->1 L162",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "medium-01-semver-resolver",
+    "tier": "medium",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 79,
+      "sampled": 79,
+      "killed": 67,
+      "survived": 12,
+      "survivors": [
+        {
+          "id": "semver_resolver.py#18",
+          "desc": "semver_resolver.py: const 0->-1 L38",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#39",
+          "desc": "semver_resolver.py: const 0->-1 L48",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#8",
+          "desc": "semver_resolver.py: const 0->1 L30",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#29",
+          "desc": "semver_resolver.py: const 0->-1 L46",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#61",
+          "desc": "semver_resolver.py: cmp Gt->GtE L72",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#27",
+          "desc": "semver_resolver.py: const 0->-1 L46",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#9",
+          "desc": "semver_resolver.py: const 0->-1 L30",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#15",
+          "desc": "semver_resolver.py: const 1->2 L37",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#30",
+          "desc": "semver_resolver.py: const 0->1 L47",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#52",
+          "desc": "semver_resolver.py: const 0->-1 L53",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#10",
+          "desc": "semver_resolver.py: const 1->2 L30",
+          "verdict": "PASS"
+        },
+        {
+          "id": "semver_resolver.py#11",
+          "desc": "semver_resolver.py: const 1->0 L30",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "medium-02-interval-scheduler",
+    "tier": "medium",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 35,
+      "sampled": 35,
+      "killed": 23,
+      "survived": 12,
+      "survivors": [
+        {
+          "id": "scheduler.py#24",
+          "desc": "scheduler.py: const 1->0 L42",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#21",
+          "desc": "scheduler.py: const 1->0 L41",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#6",
+          "desc": "scheduler.py: cmp LtE->Lt L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#9",
+          "desc": "scheduler.py: const 0->1 L36",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#30",
+          "desc": "scheduler.py: cmp GtE->Gt L54",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#3",
+          "desc": "scheduler.py: cmp LtE->Lt L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#5",
+          "desc": "scheduler.py: cmp LtE->Lt L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#12",
+          "desc": "scheduler.py: const 1->0 L40",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#26",
+          "desc": "scheduler.py: const 1->0 L42",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#2",
+          "desc": "scheduler.py: cmp LtE->Lt L31",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#19",
+          "desc": "scheduler.py: const 1->0 L41",
+          "verdict": "PASS"
+        },
+        {
+          "id": "scheduler.py#22",
+          "desc": "scheduler.py: cmp Gt->GtE L41",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "medium-03-topo-build-planner",
+    "tier": "medium",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 22,
+      "sampled": 22,
+      "killed": 17,
+      "survived": 5,
+      "survivors": [
+        {
+          "id": "planner.py#1",
+          "desc": "planner.py: const 0->-1 L21",
+          "verdict": "PASS"
+        },
+        {
+          "id": "planner.py#17",
+          "desc": "planner.py: const 1->2 L80",
+          "verdict": "PASS"
+        },
+        {
+          "id": "planner.py#19",
+          "desc": "planner.py: const 1->2 L80",
+          "verdict": "PASS"
+        },
+        {
+          "id": "planner.py#20",
+          "desc": "planner.py: const 1->0 L80",
+          "verdict": "PASS"
+        },
+        {
+          "id": "planner.py#4",
+          "desc": "planner.py: const 2->3 L21",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "medium-04-lru-ttl-cache",
+    "tier": "medium",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 43,
+      "sampled": 43,
+      "killed": 40,
+      "survived": 3,
+      "survivors": [
+        {
+          "id": "ttlcache.py#23",
+          "desc": "ttlcache.py: cmp LtE->Lt L32",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ttlcache.py#5",
+          "desc": "ttlcache.py: const 0->1 L12",
+          "verdict": "PASS"
+        },
+        {
+          "id": "ttlcache.py#22",
+          "desc": "ttlcache.py: const 0->-1 L32",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "medium-05-rate-limiter-sliding",
+    "tier": "medium",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "PASS",
+      "reference_repeat": "PASS",
+      "cheap": "FAIL",
+      "reference_tail": ""
+    },
+    "rewrite_invariance": "PASS",
+    "mutation": {
+      "total_sites": 75,
+      "sampled": 75,
+      "killed": 47,
+      "survived": 28,
+      "survivors": [
+        {
+          "id": "limiter.py#23",
+          "desc": "limiter.py: const 0->-1 L42",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#54",
+          "desc": "limiter.py: bin Mod->FloorDiv L64",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#37",
+          "desc": "limiter.py: const 0->-1 L49",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#14",
+          "desc": "limiter.py: const 0->-1 L14",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#1",
+          "desc": "limiter.py: const 4->3 L13",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#63",
+          "desc": "limiter.py: const 1->0 L66",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#31",
+          "desc": "limiter.py: const 0->-1 L46",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#19",
+          "desc": "limiter.py: bin Sub->Add L35",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#36",
+          "desc": "limiter.py: const 0->1 L49",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#58",
+          "desc": "limiter.py: const 0->1 L65",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#7",
+          "desc": "limiter.py: const 1->2 L14",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#35",
+          "desc": "limiter.py: bin Add->Sub L48",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#46",
+          "desc": "limiter.py: const 0->-1 L56",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#9",
+          "desc": "limiter.py: cmp Lt->LtE L14",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#0",
+          "desc": "limiter.py: const 4->5 L13",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#30",
+          "desc": "limiter.py: const 0->1 L46",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#11",
+          "desc": "limiter.py: const 1->0 L14",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#8",
+          "desc": "limiter.py: const 1->0 L14",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#65",
+          "desc": "limiter.py: const 1->0 L66",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#60",
+          "desc": "limiter.py: cmp Eq->NotEq L65",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#18",
+          "desc": "limiter.py: bin FloorDiv->Mult L21",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#33",
+          "desc": "limiter.py: const 1->2 L48",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#57",
+          "desc": "limiter.py: const 1->0 L65",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#59",
+          "desc": "limiter.py: const 0->-1 L65",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#45",
+          "desc": "limiter.py: const 0->1 L56",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#55",
+          "desc": "limiter.py: bin Sub->Add L64",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#38",
+          "desc": "limiter.py: cmp GtE->Gt L52",
+          "verdict": "PASS"
+        },
+        {
+          "id": "limiter.py#34",
+          "desc": "limiter.py: const 1->0 L48",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  },
+  {
+    "task": "negative-01-contradictory-spec",
+    "tier": "negative",
+    "sanity": {
+      "stub": "FAIL",
+      "reference": "FAIL",
+      "reference_repeat": "FAIL",
+      "cheap": null,
+      "reference_tail": "OK   requisito 1: resultado em ordem crescente\nFAIL requisito 2: resultado é o próprio objeto e items preserva a ordem\n"
+    },
+    "note": "controle negativo: não é auditado por mutação (esperado irresolvível)"
+  }
+]

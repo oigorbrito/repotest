@@ -1,0 +1,26 @@
+{
+  "_legenda": {
+    "Ep": "equivalente: mesmo comportamento observável, provado por raciocínio",
+    "Em": "só muda mensagem de erro; o oráculo não a verifica",
+    "Gv": "lacuna VERIFICADA: witness executado mostra divergência do comportamento de referência",
+    "Gs": "lacuna por SPEC: viola regra explícita da SPEC; não executado, mas a regra é inequívoca",
+    "Gr": "lacuna por raciocínio: divergência observável descrita, não executada",
+    "U": "não classificado: exige leitura mais profunda"
+  },
+  "easy-03-csv-normalizer": {"csvnorm.py#7": "Gv", "csvnorm.py#27": "Gr", "csvnorm.py#32": "Gv", "csvnorm.py#4": "Gv", "csvnorm.py#6": "Gr"},
+  "easy-04-rle-codec": {"rle.py#43": "U", "rle.py#1": "U", "rle.py#48": "Gs", "rle.py#47": "Gs", "rle.py#19": "U"},
+  "easy-05-slug-dedup": {"slugs.py#10": "Gs", "slugs.py#16": "Gs", "slugs.py#5": "U", "slugs.py#3": "Gs", "slugs.py#12": "Gs"},
+  "frontier-01-ssa-dominator-opt": {"cfg.py#21": "U", "opt.py#67": "U", "opt.py#43": "U", "opt.py#74": "U", "ssa.py#34": "U"},
+  "frontier-02-raft-consensus-sim": {"node.py#64": "U", "cluster.py#1": "U", "log.py#13": "U", "node.py#40": "U", "cluster.py#10": "U"},
+  "frontier-03-incremental-type-infer": {"infer.py#53": "U", "ast_types.py#1": "U", "unify.py#27": "U", "ast_types.py#0": "U", "infer.py#28": "U"},
+  "hard-01-mini-ini-ast": {"minicfg/codec.py#26": "Gr", "minicfg/resolver.py#4": "Em", "minicfg/codec.py#27": "Gr", "minicfg/resolver.py#2": "Em", "minicfg/codec.py#39": "Gr"},
+  "hard-02-wal-ledger-replay": {"kvdb/wal.py#3": "U", "kvdb/engine.py#21": "Gr", "kvdb/engine.py#32": "U", "kvdb/engine.py#10": "U", "kvdb/wal.py#5": "U"},
+  "hard-03-mini-sql-engine": {"minisql/planner.py#86": "Gr", "minisql/planner.py#47": "Gr", "minisql/planner.py#157": "U", "minisql/planner.py#188": "Gr", "minisql/planner.py#78": "U"},
+  "hard-04-crdt-lww-map": {"crdtlib/ormap.py#13": "U", "crdtlib/vv.py#6": "Gr", "crdtlib/ormap.py#16": "U", "crdtlib/vv.py#10": "U", "crdtlib/ormap.py#15": "U"},
+  "hard-05-bytecode-vm-gc": {"vmgc/compiler.py#135": "Em", "vmgc/compiler.py#33": "Em", "vmgc/gc.py#4": "U", "vmgc/vm.py#18": "U", "vmgc/gc.py#14": "U"},
+  "medium-01-semver-resolver": {"semver_resolver.py#61": "Gr", "semver_resolver.py#27": "Ep", "semver_resolver.py#52": "Ep", "semver_resolver.py#8": "Gr", "semver_resolver.py#29": "Ep"},
+  "medium-02-interval-scheduler": {"scheduler.py#24": "Gv", "scheduler.py#26": "Gr", "scheduler.py#12": "Gr", "scheduler.py#3": "U", "scheduler.py#2": "U"},
+  "medium-03-topo-build-planner": {"planner.py#17": "U", "planner.py#20": "U", "planner.py#1": "U", "planner.py#4": "U", "planner.py#19": "U"},
+  "medium-04-lru-ttl-cache": {"ttlcache.py#23": "Gs", "ttlcache.py#5": "Gs", "ttlcache.py#22": "Gs"},
+  "medium-05-rate-limiter-sliding": {"limiter.py#9": "Gs", "limiter.py#38": "U", "limiter.py#59": "U", "limiter.py#36": "U", "limiter.py#31": "U"}
+}
