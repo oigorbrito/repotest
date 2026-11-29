@@ -43,20 +43,29 @@ Para separar os dois casos, classifiquei uma amostra.
 ### D. Classificação da amostra de sobreviventes
 
 Amostra estratificada: até 5 sobreviventes por tarefa, seed fixa. Total: **78**. Rótulos em `sample_labels.json`.
+Classificação em duas passadas: a primeira por leitura do código, a segunda consultando a SPEC e lendo o contexto
+de cada item que estava sem rótulo (42 de 43).
 
 | Rótulo | Significado | n |
 |---|---|---|
 | Gv | lacuna **verificada** por execução (witness executado) | 4 |
-| Gs | lacuna por **SPEC** (viola regra explícita, não executada) | 10 |
-| Gr | lacuna por **raciocínio** (divergência descrita, não executada) | 14 |
-| Ep | equivalente (mesmo comportamento observável) | 3 |
-| Em | só muda mensagem de erro, que o oráculo não verifica | 4 |
-| U | não classificado (exige leitura mais profunda) | 43 |
+| Gs | lacuna por **SPEC** (viola regra explícita da SPEC; não executada) | 26 |
+| Gr | lacuna por **raciocínio** (divergência observável descrita; não executada) | 22 |
+| Ep | equivalente (mesmo comportamento observável, por raciocínio) | 19 |
+| Em | só muda mensagem/contexto de erro, que o oráculo não verifica | 6 |
+| U | não classificado (ver abaixo) | 1 |
 
-- Lacunas (Gv+Gs+Gr): **28 de 78 = 35,9%** (IC 95% Wilson: 26,1% a 47,0%).
-- Entre os classificados (35): **80%** são lacunas (IC 95%: 64,1% a 90,0%).
-- **55% da amostra ficou sem classificação**. A estimativa acima vale só para o subconjunto classificado, que pode não
-  ser representativo.
+- Lacunas (Gv+Gs+Gr): **52 de 78 = 66,7%** (IC 95% Wilson: 55,6% a 76,1%).
+- Entre os classificados (77): **67,5%** são lacunas (IC 95%: 56,5% a 76,9%).
+- Só **Gv** (4 casos) foi executado. Gs e Gr são inferências a partir da SPEC e do código.
+- Um caso fica não classificado: `vmgc/vm.py#18` (linha do trace de um frame com `ip == 0`). Depende de um erro
+  antes de qualquer instrução, e a SPEC não define a linha nesse caso.
+
+Equivalentes verificados por execução: `easy-04 rle#19` foi testado em três entradas (`'a'`, `'2a'`, `''`) com saída
+idêntica. Isso é evidência empírica limitada, não prova.
+
+Equivalentes por raciocínio com dependência de uso: `medium-03` (cores só comparadas por igualdade) e
+`medium-05 #59` (buckets de mesmo início são indistinguíveis para espera e limite).
 
 ### E. Witnesses verificados por execução
 
@@ -83,7 +92,8 @@ Lacunas por SPEC, sem execução: `medium-04` aceita `ttl = 0` (a SPEC diz `ttl 
 1. **Os oráculos não estão validados.** Passar na referência e reprovar na variante errada é necessário, não suficiente.
    A taxa de sobreviventes mostra que a cobertura de bordas é baixa.
 2. **Padrão recorrente:** a) entrada sem terminador final; b) limites exatos da SPEC (`0`, `1`, `max`); c) operando
-   errado em casos que o oráculo não cobre. Esses três são os primeiros a corrigir.
+   errado em casos que o oráculo não cobre; d) contadores e ordem de saída que a SPEC fixa mas o oráculo não lê
+   (`dropped`, `state()` ordenado, níveis de onda). Esses são os primeiros a corrigir.
 3. **Consequência direta para as conclusões de benchmark:** um agente que escreve código com essas falhas pode passar
    no oráculo. Assim, parte do "solve rate" pode medir cobertura do teste, não correção.
 
@@ -91,8 +101,9 @@ Lacunas por SPEC, sem execução: `medium-04` aceita `ttl = 0` (a SPEC diz `ttl 
 
 - **Mutantes só da referência.** Não há implementações alternativas corretas independentes. O teste de falso negativo
   é fraco: a invariância a reescrita é o único teste de "aceitar correto", e ele é trivial.
-- **Amostra pequena e 55% sem classificação.** Os IC acima são para a amostra, não para o corpus inteiro.
-- **Gs e Gr não foram executados** (exceto onde indicado). São inferências a partir do código e da SPEC. Só Gv é verificado.
+- **Amostra pequena.** Os IC acima são para a amostra (78 casos, 5 por tarefa), não para o corpus inteiro. A amostra não é ponderada pelo número de sobreviventes por tarefa.
+- **Gs e Gr não foram executados.** São inferências a partir da SPEC e do código. Só Gv e o equivalente de `easy-04 rle#19` foram verificados por execução.
+- **Classificação feita por um único revisor.** Uma segunda leitura independente é necessária antes de tomar a taxa como fato.
 - **Equivalência é indecidível em geral.** A classificação Ep usa raciocínio caso a caso.
 - **Replica o verificador em Python.** `verifier.ts` não foi chamado. A lógica (cwd, PYTHONPATH, códigos de saída) foi
   copiada e comparada à leitura do TypeScript, não executada contra ele.
@@ -104,8 +115,8 @@ Lacunas por SPEC, sem execução: `medium-04` aceita `ttl = 0` (a SPEC diz `ttl 
 1. Acrescentar ao oráculo, por tarefa, casos de: entrada sem terminador final; último caractere; limites exatos da SPEC;
    três ou mais elementos com sobreposição no fim.
 2. Escrever pelo menos uma **implementação correta independente** por tarefa, para medir falso negativo de verdade.
-3. Reclassificar as 43 amostras U e expandir a amostra até que a proporção de classificados seja ≥ 90%.
-4. Executar Gs e Gr como witnesses automáticos, para que a classificação não dependa de leitura.
+3. Resolver o caso U restante (`vm.py#18`) e expandir a amostra, com segunda leitura independente.
+4. Executar Gs e Gr como witnesses automáticos (26 + 22 casos), para que a classificação não dependa de leitura.
 5. Repetir a auditoria a cada alteração no corpus, como teste de regressão do próprio oráculo.
 
 ## 6. Arquivos
